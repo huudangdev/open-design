@@ -1,4 +1,8 @@
 {
+  "buildCommand": "pnpm --filter @open-design/final-flow-board build || vite build && cp -r vendor _ds shared screens final-flow-board.html dist/ || true",
+  "installCommand": "echo 'Skipping install'",
+  "framework": null,
+  "outputDirectory": "dist",
   "headers": [
     {
       "source": "/",
