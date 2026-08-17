@@ -1,0 +1,71 @@
+/* Semantic aliases used by this design system's own cards, kits and slides.
+   Every value resolves to a token that came out of the Figma Variable set
+   (tokens/fig-tokens.css) or to a literal read verbatim from the .fig. */
+:root{
+  /* Brand */
+  --fbo-brand-blue: rgb(22,119,255);      /* rgb(13,136,203) */
+  --fbo-brand-yellow:var(--colors-brand-primary);         /* rgb(254,192,32) */
+  --fbo-header-blue:rgb(0,112,206);                       /* webview header fill */
+  --fbo-primary:var(--colors-base-blue-6);                /* rgb(22,119,255) AntD primary */
+  --fbo-primary-hover:var(--colors-base-blue-5);
+  --fbo-primary-active:var(--colors-base-blue-7);
+  --fbo-primary-bg:var(--colors-base-blue-1);
+  --fbo-cta:rgb(37,99,235);                               /* dock CTA fill */
+
+  /* Surfaces */
+  --fbo-surface:rgb(255,255,255);
+  --fbo-surface-app:rgb(244,245,246);                     /* webview page behind cards */
+  --fbo-surface-muted:rgb(243,244,246);
+  --fbo-surface-info:rgb(240,248,255);
+  --fbo-surface-warning:rgb(255,251,230);
+  --fbo-surface-error:rgb(255,242,240);
+
+  /* Text */
+  --fbo-text:rgb(35,38,40);
+  --fbo-text-strong:rgb(24,24,27);
+  --fbo-text-secondary:rgb(104,113,121);
+  --fbo-text-tertiary:rgb(140,140,140);
+  --fbo-text-link:var(--colors-base-blue-6);
+  --fbo-text-success:rgb(7,148,73);
+  --fbo-text-error:rgb(255,77,79);
+  --fbo-text-warning:var(--colors-base-gold-6);
+  --fbo-text-annotation:rgb(126,35,246);                  /* designer comment purple */
+
+  /* Lines */
+  --fbo-border:rgb(209,213,217);
+  --fbo-border-soft:rgb(232,234,236);
+  --fbo-border-strong:rgb(185,193,199);
+  --fbo-divider:rgb(226,232,240);
+
+  /* Radii — from Figma Variables */
+  --fbo-radius-xs:calc(var(--border-radius-borderradiusxs) * 1px);   /* 2 */
+  --fbo-radius-sm:calc(var(--border-radius-borderradiussm) * 1px);   /* 4 */
+  --fbo-radius:calc(var(--border-radius-borderradius) * 1px);        /* 6 */
+  --fbo-radius-lg:calc(var(--border-radius-borderradiuslg) * 1px);   /* 8 */
+  --fbo-radius-xl:calc(var(--radi-xl) * 1px);                        /* 16 */
+  --fbo-radius-card:12px;                                            /* store / package cards */
+  --fbo-radius-device:40px;                                          /* iPhone webview frame */
+
+  /* Control heights */
+  --fbo-control-sm:calc(var(--size-height-controlheightsm) * 1px);   /* 24 */
+  --fbo-control:calc(var(--size-height-controlheight) * 1px);        /* 32 */
+  --fbo-control-lg:calc(var(--size-height-controlheightlg) * 1px);   /* 40 */
+
+  /* Type */
+  --fbo-fs-xs:calc(var(--typography-font-size-fontsizesm) * 1px);    /* 12 */
+  --fbo-fs-sm:calc(var(--typography-font-size-fontsize) * 1px);      /* 14 */
+  --fbo-fs-md:calc(var(--font-size-md) * 1px);                       /* 16 */
+  --fbo-fs-lg:calc(var(--font-size-lg) * 1px);                       /* 18 */
+  --fbo-fs-xl:calc(var(--font-size-2xl) * 1px);                      /* 24 */
+  --fbo-lh-sm:calc(var(--typography-line-height-lineheightsm) * 1px);/* 20 */
+  --fbo-lh:calc(var(--typography-line-height-lineheight) * 1px);     /* 22 */
+  --fbo-lh-lg:calc(var(--typography-line-height-lineheightlg) * 1px);/* 24 */
+
+  /* Elevation — literal values transcribed from the file */
+  --fbo-shadow-card:0px 2px 6px 2px rgb(191,191,191);
+  --fbo-shadow-soft:0px 2px 8px rgba(0,0,0,0.02);
+  --fbo-shadow-dock:0px -2px 8px rgba(0,0,0,0.06);
+  --fbo-focus-ring:0 0 0 2px rgba(5,145,255,0.1);
+}
+a{color:var(--fbo-text-link);text-decoration:none}
+a:hover{color:var(--fbo-primary-hover);text-decoration:underline}

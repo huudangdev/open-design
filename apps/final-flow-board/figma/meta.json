@@ -1,0 +1,141 @@
+{
+  "source": "offline-fig",
+  "label": "Fastboy.fig",
+  "decoded": true,
+  "container": "zip",
+  "nodeCount": 1979,
+  "assetCount": 16,
+  "hasThumbnail": true,
+  "fonts": [
+    {
+      "family": "SF Pro",
+      "styles": [
+        "Regular",
+        "Bold",
+        "Medium"
+      ]
+    },
+    {
+      "family": "Manrope",
+      "styles": [
+        "Bold"
+      ]
+    },
+    {
+      "family": "Hannari",
+      "styles": [
+        "Regular"
+      ]
+    },
+    {
+      "family": "Helvetica Neue",
+      "styles": [
+        "Bold",
+        "Regular",
+        "Medium",
+        "Condensed Bold"
+      ]
+    },
+    {
+      "family": "SF Pro Text",
+      "styles": [
+        "Regular"
+      ]
+    },
+    {
+      "family": "Cabin",
+      "styles": [
+        "Regular"
+      ]
+    },
+    {
+      "family": "Afacad",
+      "styles": [
+        "Bold"
+      ]
+    },
+    {
+      "family": "ABeeZee",
+      "styles": [
+        "Regular"
+      ]
+    }
+  ],
+  "unsupportedNodes": [
+    {
+      "id": "1:6563",
+      "type": "RECTANGLE",
+      "reason": "unsupported fill type: IMAGE"
+    },
+    {
+      "id": "1:6634",
+      "type": "RECTANGLE",
+      "reason": "unsupported fill type: IMAGE"
+    },
+    {
+      "id": "1:6668",
+      "type": "RECTANGLE",
+      "reason": "unsupported fill type: IMAGE"
+    },
+    {
+      "id": "1:9769",
+      "type": "RECTANGLE",
+      "reason": "unsupported fill type: IMAGE"
+    },
+    {
+      "id": "1:9774",
+      "type": "RECTANGLE",
+      "reason": "unsupported fill type: IMAGE"
+    },
+    {
+      "id": "1:11741",
+      "type": "RECTANGLE",
+      "reason": "unsupported fill type: IMAGE"
+    },
+    {
+      "id": "1:12185",
+      "type": "RECTANGLE",
+      "reason": "unsupported fill type: IMAGE"
+    },
+    {
+      "id": "1:12300",
+      "type": "RECTANGLE",
+      "reason": "unsupported fill type: IMAGE"
+    },
+    {
+      "id": "223:4999",
+      "type": "RECTANGLE",
+      "reason": "unsupported fill type: IMAGE"
+    },
+    {
+      "id": "241:5002",
+      "type": "RECTANGLE",
+      "reason": "unsupported fill type: IMAGE"
+    }
+  ],
+  "warnings": [],
+  "figMeta": {
+    "client_meta": {
+      "background_color": {
+        "r": 0.8509804010391235,
+        "g": 0.8509804010391235,
+        "b": 0.8509804010391235,
+        "a": 1
+      },
+      "thumbnail_size": {
+        "width": 400,
+        "height": 138
+      },
+      "render_coordinates": {
+        "x": -3389,
+        "y": -4354,
+        "width": 21471,
+        "height": 7425
+      }
+    },
+    "file_name": "Fastboy - Onboarding CKS&HĐĐT - Webview",
+    "developer_related_links": [],
+    "exported_at": "2026-08-04T11:01:15.563Z"
+  },
+  "exportedAt": "2026-08-04T11:16:15.785Z"
+}

@@ -1,0 +1,7 @@
+.vercel
+temp_*
+*.bak*
+patch_bundle*.cjs
+replace_qr_layout*
+qr-card.jsx
+index.html.pre-compositor.bak

@@ -1,0 +1,11 @@
+/* Font stacks. The source .fig references SF Pro / SF Pro Text / Helvetica Neue
+   (system faces — no binaries ship with a .fig) plus Manrope, Inter and Roboto.
+   SF Pro is resolved through the Apple system stack; Manrope/Inter are fetched
+   from Google Fonts. See readme.md → "Font substitutions". */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap");
+:root{
+  --fbo-font-sf:"Helvetica Neue","SF Pro","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --fbo-font-hn:"Helvetica Neue",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
+  --fbo-font-pos:"Manrope",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --fbo-font-ui:var(--fbo-font-hn);
+}
