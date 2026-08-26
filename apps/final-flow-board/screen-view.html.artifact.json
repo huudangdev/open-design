@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "screen-view.html",
+  "entry": "screen-view.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-08-04T13:53:45.658Z",
+  "updatedAt": "2026-08-04T13:53:45.658Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

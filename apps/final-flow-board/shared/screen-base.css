@@ -1,0 +1,15 @@
+/* Nền chung cho mọi màn artifact — mở standalone hoặc nhúng vào board đều dùng. */
+html, body, button, input, select, textarea {
+  margin: 0;
+  padding: 0;
+  background: #f4f5f6;
+  font-family: "Helvetica Neue", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+#root {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: #fff;
+  font-family: "Helvetica Neue", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+#root .inner { position: absolute; }

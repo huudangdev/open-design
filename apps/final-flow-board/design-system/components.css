@@ -1,0 +1,282 @@
+/**
+ * Finviet HĐĐT & CKS — Core Component Styles
+ */
+
+/* ═══ 1. Buttons ═══ */
+.fbo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fbo-font-family);
+  font-size: var(--fbo-fs-sm);
+  font-weight: 500;
+  line-height: 1;
+  height: var(--fbo-control-lg);
+  padding: 0 var(--fbo-space-md);
+  border-radius: var(--fbo-radius-lg);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  text-decoration: none;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.fbo-btn-primary {
+  background-color: var(--fbo-primary);
+  color: #ffffff;
+  border-color: var(--fbo-primary);
+}
+.fbo-btn-primary:hover {
+  background-color: var(--fbo-primary-hover);
+  border-color: var(--fbo-primary-hover);
+}
+.fbo-btn-primary:active {
+  background-color: var(--fbo-primary-active);
+  border-color: var(--fbo-primary-active);
+}
+
+.fbo-btn-outlined {
+  background-color: var(--fbo-surface);
+  color: var(--fbo-text);
+  border-color: var(--fbo-border);
+}
+.fbo-btn-outlined:hover {
+  border-color: var(--fbo-primary);
+  color: var(--fbo-primary);
+}
+
+.fbo-btn-block {
+  width: 100%;
+}
+
+.fbo-btn-sm {
+  height: var(--fbo-control);
+  font-size: var(--fbo-fs-xs);
+  padding: 0 var(--fbo-space-sm);
+}
+
+.fbo-btn:disabled, .fbo-btn[disabled] {
+  background-color: #f5f5f5 !important;
+  color: rgba(0, 0, 0, 0.25) !important;
+  border-color: #d9d9d9 !important;
+  cursor: not-allowed;
+}
+
+/* ═══ 2. Cards ═══ */
+.fbo-card {
+  background: var(--fbo-surface);
+  border: 1px solid var(--fbo-border-soft);
+  border-radius: var(--fbo-radius-card);
+  padding: var(--fbo-space-sm);
+  box-shadow: var(--fbo-shadow-card);
+  box-sizing: border-box;
+  font-family: var(--fbo-font-family);
+  margin-bottom: var(--fbo-space-sm);
+}
+
+.fbo-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--fbo-space-xs);
+  padding-bottom: var(--fbo-space-xs);
+  border-bottom: 1px solid var(--fbo-border-soft);
+}
+
+.fbo-card-title {
+  font-size: var(--fbo-fs-md);
+  font-weight: 600;
+  color: var(--fbo-text);
+}
+
+/* ═══ 3. Form Controls ═══ */
+.fbo-form-group {
+  margin-bottom: var(--fbo-space-sm);
+  font-family: var(--fbo-font-family);
+}
+
+.fbo-label {
+  display: block;
+  font-size: var(--fbo-fs-sm);
+  color: var(--fbo-text);
+  font-weight: 500;
+  margin-bottom: var(--fbo-space-xxs);
+}
+
+.fbo-label-required::after {
+  content: " *";
+  color: var(--fbo-status-error);
+}
+
+.fbo-input {
+  width: 100%;
+  height: var(--fbo-control-lg);
+  padding: 0 var(--fbo-space-sm);
+  font-family: var(--fbo-font-family);
+  font-size: var(--fbo-fs-sm);
+  color: var(--fbo-text);
+  background: var(--fbo-surface);
+  border: 1px solid var(--fbo-border);
+  border-radius: var(--fbo-radius);
+  box-sizing: border-box;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.fbo-input:focus {
+  border-color: var(--fbo-primary);
+  box-shadow: var(--fbo-focus-ring);
+}
+
+.fbo-input::placeholder {
+  color: var(--fbo-text-tertiary);
+}
+
+.fbo-input-helper {
+  font-size: var(--fbo-fs-xs);
+  color: var(--fbo-text-secondary);
+  margin-top: var(--fbo-space-xxs);
+}
+
+/* ═══ 4. Key-Value Rows ═══ */
+.fbo-kv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: var(--fbo-fs-sm);
+  padding: 4px 0;
+  line-height: var(--fbo-lh-sm);
+}
+
+.fbo-kv-label {
+  color: var(--fbo-text-secondary);
+  flex-shrink: 0;
+  margin-right: var(--fbo-space-sm);
+}
+
+.fbo-kv-value {
+  color: var(--fbo-text);
+  font-weight: 500;
+  text-align: right;
+  word-break: break-word;
+}
+
+/* ═══ 5. Status Text Tags ═══ */
+.fbo-status {
+  font-size: var(--fbo-fs-sm);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.fbo-status-success { color: var(--fbo-status-success); }
+.fbo-status-warning { color: var(--fbo-status-warning); }
+.fbo-status-error { color: var(--fbo-status-error); }
+.fbo-status-info { color: var(--fbo-status-info); }
+
+/* ═══ 6. Alerts ═══ */
+.fbo-alert {
+  padding: var(--fbo-space-sm) var(--fbo-space-md);
+  border-radius: var(--fbo-radius-lg);
+  font-size: var(--fbo-fs-sm);
+  line-height: var(--fbo-lh-sm);
+  margin-bottom: var(--fbo-space-sm);
+  border: 1px solid transparent;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fbo-space-xs);
+}
+
+.fbo-alert-info {
+  background: var(--fbo-surface-info);
+  border-color: var(--fbo-status-info-border);
+  color: var(--fbo-status-info);
+}
+
+.fbo-alert-warning {
+  background: var(--fbo-surface-warning);
+  border-color: var(--fbo-status-warning-border);
+  color: #d46b08;
+}
+
+.fbo-alert-error {
+  background: var(--fbo-surface-error);
+  border-color: var(--fbo-status-error-border);
+  color: var(--fbo-status-error);
+}
+
+.fbo-alert-success {
+  background: var(--fbo-surface-success);
+  border-color: var(--fbo-status-success-border);
+  color: var(--fbo-status-success);
+}
+
+/* ═══ 7. Stepper ═══ */
+.fbo-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--fbo-space-sm) 0;
+  background: var(--fbo-surface);
+  border-bottom: 1px solid var(--fbo-border-soft);
+}
+
+.fbo-step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  text-align: center;
+  position: relative;
+}
+
+.fbo-step-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--fbo-surface-muted);
+  border: 1px solid var(--fbo-border);
+  color: var(--fbo-text-secondary);
+  font-size: var(--fbo-fs-xs);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.fbo-step-item.active .fbo-step-circle {
+  background: var(--fbo-primary);
+  border-color: var(--fbo-primary);
+  color: #ffffff;
+}
+
+.fbo-step-item.completed .fbo-step-circle {
+  background: var(--fbo-status-success);
+  border-color: var(--fbo-status-success);
+  color: #ffffff;
+}
+
+.fbo-step-title {
+  font-size: var(--fbo-fs-xs);
+  color: var(--fbo-text-secondary);
+}
+
+.fbo-step-item.active .fbo-step-title {
+  color: var(--fbo-text);
+  font-weight: 600;
+}
+
+/* ═══ 8. Docked Footer Container ═══ */
+.fbo-dock-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--fbo-surface);
+  border-top: 1px solid var(--fbo-border-soft);
+  box-shadow: var(--fbo-shadow-dock);
+  padding: var(--fbo-space-sm) var(--fbo-space-md) calc(var(--fbo-space-sm) + 20px) var(--fbo-space-md);
+  box-sizing: border-box;
+  z-index: 100;
+}
