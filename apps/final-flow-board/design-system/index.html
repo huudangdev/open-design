@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System — Finviet HĐĐT & CKS</title>
+  
+  <!-- Design System Token Stylesheets -->
+  <link rel="stylesheet" href="../_ds/onboarding-cks-h-t-design-system-fe299226-f0a2-4bae-920b-7595c15ca406/tokens/fig-tokens.css">
+  <link rel="stylesheet" href="../_ds/onboarding-cks-h-t-design-system-fe299226-f0a2-4bae-920b-7595c15ca406/tokens/fonts.css">
+  <link rel="stylesheet" href="../_ds/onboarding-cks-h-t-design-system-fe299226-f0a2-4bae-920b-7595c15ca406/tokens/semantic.css">
+  <link rel="stylesheet" href="../_ds/onboarding-cks-h-t-design-system-fe299226-f0a2-4bae-920b-7595c15ca406/components/fig-assets.css">
+  <link rel="stylesheet" href="../_ds/onboarding-cks-h-t-design-system-fe299226-f0a2-4bae-920b-7595c15ca406/styles.css">
+  
+  <!-- Standalone Tokens & Components -->
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./components.css">
+  
+  <!-- React UMD runtime for rendering extracted components -->
+  <script src="../vendor/react.production.min.js"></script>
+  <script src="../vendor/react-dom.production.min.js"></script>
+  <script src="../_ds/onboarding-cks-h-t-design-system-fe299226-f0a2-4bae-920b-7595c15ca406/_ds_bundle.js?v=1786000011"></script>
+
+  <style>
+    :root {
+      --ds-primary: #1677ff;
+      --ds-primary-hover: #4096ff;
+      --ds-bg: #f3f4f6;
+      --ds-surface: #ffffff;
+      --ds-text: #1f2937;
+      --ds-text-sec: #6b7280;
+      --ds-border: #d1d5d9;
+      --ds-border-soft: #e8eaec;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--ds-bg);
+      color: var(--ds-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* Layout */
+    .app-header {
+      background: linear-gradient(135deg, #005bb5 0%, #0070ce 100%);
+      color: #ffffff;
+      padding: 32px 40px 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .header-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(4px);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .header-title {
+      font-size: 26px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.85);
+      margin-top: 6px;
+      max-width: 800px;
+    }
+    
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      max-width: 1400px;
+      margin: 16px auto 0;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .nav-tab-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255,255,255,0.75);
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-tab-btn:hover {
+      color: #ffffff;
+      background: rgba(255,255,255,0.15);
+    }
+    .nav-tab-btn.active {
+      color: #0070ce;
+      background: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Container */
+    .main-container {
+      max-width: 1400px;
+      margin: 32px auto 80px;
+      padding: 0 40px;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .tab-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Cards */
+    .doc-card {
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border-soft);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .doc-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--ds-border-soft);
+    }
+    .doc-card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ds-text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .doc-card-desc {
+      font-size: 14px;
+      color: var(--ds-text-sec);
+      margin-bottom: 20px;
+    }
+
+    /* Swatches Grid */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .swatch-card {
+      border: 1px solid var(--ds-border-soft);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .swatch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .swatch-color {
+      height: 72px;
+      width: 100%;
+      position: relative;
+    }
+    .swatch-info {
+      padding: 12px;
+    }
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ds-text);
+      margin-bottom: 4px;
+    }
+    .swatch-hex {
+      font-size: 12px;
+      font-family: var(--fbo-font-mono);
+      color: var(--ds-text-sec);
+      display: flex;
+      justify-content: space-between;
+    }
+    .swatch-desc {
+      font-size: 11px;
+      color: #8c8c8c;
+      margin-top: 4px;
+    }
+
+    /* Token Table */
+    .token-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+    .token-table th {
+      background: #fafafa;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--ds-border);
+      color: var(--ds-text-sec);
+      font-weight: 600;
+    }
+    .token-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--ds-border-soft);
+      color: var(--ds-text);
+    }
+    .token-table tr:hover td {
+      background: #f9fafb;
+    }
+    .token-chip {
+      display: inline-block;
+      padding: 2px 6px;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 4px;
+      font-family: var(--fbo-font-mono);
+      font-size: 12px;
+      color: #2563eb;
+    }
+
+    /* Component Sandbox Area */
+    .preview-box {
+      background: #f8fafc;
+      border: 1px solid var(--ds-border-soft);
+      border-radius: 8px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 120px;
+      margin-bottom: 16px;
+    }
+    .code-snippet {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: var(--fbo-font-mono);
+      font-size: 13px;
+      overflow-x: auto;
+      position: relative;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: none;
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .copy-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    /* Grid for Principle Cards */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .principle-item {
+      background: #ffffff;
+      border: 1px solid var(--ds-border-soft);
+      border-radius: 8px;
+      padding: 20px;
+      border-left: 4px solid var(--ds-primary);
+    }
+    .principle-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ds-text);
+      margin-bottom: 8px;
+    }
+    .principle-desc {
+      font-size: 13.5px;
+      color: var(--ds-text-sec);
+      line-height: 1.6;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1f2937;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s;
+      pointer-events: none;
+      z-index: 1000;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <div>
+        <div class="header-badge">Finviet Design System · v0.16.1</div>
+        <h1 class="header-title">Hệ Thống Thiết Kế Onboarding CKS & HĐĐT</h1>
+        <p class="header-desc">
+          Bóc tách toàn diện hệ thống nguyên tắc, tokens, components và từ vựng giao diện thủ tục hành chính số từ nguồn <code>Fastboy.fig</code>.
+        </p>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <a href="../index.html" style="background: rgba(255,255,255,0.2); color:#fff; text-decoration:none; padding:8px 16px; border-radius:6px; font-size:13px; font-weight:600; display:flex; align-items:center; gap:6px;">
+          ← Về Flow Board Canvas
+        </a>
+      </div>
+    </div>
+    <nav class="nav-tabs" id="nav-tabs">
+      <button class="nav-tab-btn active" data-tab="principles">🌟 Nguyên Tắc Thiết Kế</button>
+      <button class="nav-tab-btn" data-tab="tokens">🎨 Bảng Màu & Tokens</button>
+      <button class="nav-tab-btn" data-tab="typography">✍️ Typography & Scale</button>
+      <button class="nav-tab-btn" data-tab="components">🧩 Thư Viện Components</button>
+      <button class="nav-tab-btn" data-tab="content">📋 Từ Vựng & Content Guidelines</button>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="main-container">
+
+    <!-- ═══════════ TAB 1: NGUYÊN TẮC THIẾT KẾ ═══════════ -->
+    <section id="tab-principles" class="tab-section active">
+      <div class="doc-card">
+        <div class="doc-card-header">
+          <div class="doc-card-title">🌟 Triết Lý Thiết Kế Cốt Lõi (Core Posture)</div>
+        </div>
+        <div class="doc-card-desc">
+          Hệ thống được thiết kế đặc thù cho nghiệp vụ thủ tục số hóa: Đăng ký chữ ký số (CKS) và hóa đơn điện tử (HĐĐT) trên ứng dụng quản lý điểm bán.
+        </div>
+        <div class="principles-grid">
+          <div class="principle-item">
+            <div class="principle-title">1. Thủ tục hành chính Việt-first</div>
+            <div class="principle-desc">
+              Giao diện trung tính, điềm tĩnh, chú trọng vào độ chính xác pháp lý của dữ liệu (MST, Tên doanh nghiệp, Tờ khai 01). Không sử dụng hình ảnh minh họa hoa mỹ hay màu sắc lòe loẹt.
+            </div>
+          </div>
+          <div class="principle-item">
+            <div class="principle-title">2. Thẻ trắng hairline trên nền xám</div>
+            <div class="principle-desc">
+              Cấu trúc phân lớp: Nền canvas xám lạnh <code>#f3f4f6</code>, thẻ nội dung trắng <code>#ffffff</code> bo góc <code>12px</code> với viền hairline <code>1px #e8eaec</code>. Tuyệt đối không dùng bóng đổ nặng.
+            </div>
+          </div>
+          <div class="principle-item">
+            <div class="principle-title">3. Xanh #1677ff dành riêng cho tương tác</div>
+            <div class="principle-desc">
+              Màu xanh dương chỉ đánh dấu các phần tử bấm được (Button Primary, Tab active, Radio checked, Stepper active). Header webview sử dụng màu nhận diện <code>#0070ce</code>.
+            </div>
+          </div>
+          <div class="principle-item">
+            <div class="principle-title">4. Một hành động chính mỗi màn hình</div>
+            <div class="principle-desc">
+              Mỗi màn hình di động (390×844) chỉ có duy nhất 1 nút bấm Primary CTA cố định ở đáy trang (Continue Button Container), tạo luồng thao tác liền mạch không phân vân.
+            </div>
+          </div>
+          <div class="principle-item">
+            <div class="principle-title">5. Tiến trình 6 bước bất biến</div>
+            <div class="principle-desc">
+              Luồng đăng ký hiển thị rõ 6 bước: <b>1. Chọn gói → 2. Thanh toán → 3. Hồ sơ đăng ký → 4. Xử lý hồ sơ → 5. Thông tin tờ khai → 6. Xử lý tờ khai</b>.
+            </div>
+          </div>
+          <div class="principle-item">
+            <div class="principle-title">6. Chuẩn hóa format tiếng Việt</div>
+            <div class="principle-desc">
+              Tiền tệ luôn có phân cách hàng nghìn và hậu tố <code>đ</code> (vd: <code>1,068,000đ</code>). Ngày tháng dạng <code>DD/MM/YYYY</code>. Giá trị rỗng hiển thị <code>---</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ TAB 2: BẢNG MÀU & TOKENS ═══════════ -->
+    <section id="tab-tokens" class="tab-section">
+      <!-- Brand & Interactive -->
+      <div class="doc-card">
+        <div class="doc-card-header">
+          <div class="doc-card-title">🎨 Màu Thương Hiệu & Tương Tác (Brand & Interactive)</div>
+          <span style="font-size:12px; color:var(--ds-text-sec);">Bấm vào thẻ màu để copy mã Hex / Variable</span>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch-card" onclick="copyToken('#0070ce', '--fbo-header-blue')">
+            <div class="swatch-color" style="background:#0070ce;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Header Blue</div>
+              <div class="swatch-hex"><span>#0070ce</span><span>--fbo-header-blue</span></div>
+              <div class="swatch-desc">Nền thanh tiêu đề Webview</div>
+            </div>
+          </div>
+          <div class="swatch-card" onclick="copyToken('#1677ff', '--fbo-primary')">
+            <div class="swatch-color" style="background:#1677ff;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Interactive Blue (Primary)</div>
+              <div class="swatch-hex"><span>#1677ff</span><span>--fbo-primary</span></div>
+              <div class="swatch-desc">Nút Primary, Radio checked, Active step</div>
+            </div>
+          </div>
+          <div class="swatch-card" onclick="copyToken('#4096ff', '--fbo-primary-hover')">
+            <div class="swatch-color" style="background:#4096ff;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Primary Hover</div>
+              <div class="swatch-hex"><span>#4096ff</span><span>--fbo-primary-hover</span></div>
+              <div class="swatch-desc">Trạng thái di chuột nút & link</div>
+            </div>
+          </div>
+          <div class="swatch-card" onclick="copyToken('#0958d9', '--fbo-primary-active')">
+            <div class="swatch-color" style="background:#0958d9;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Primary Active</div>
+              <div class="swatch-hex"><span>#0958d9</span><span>--fbo-primary-active</span></div>
+              <div class="swatch-desc">Trạng thái nhấn giữ (pressed)</div>
+            </div>
+          </div>
+          <div class="swatch-card" onclick="copyToken('#2563eb', '--fbo-cta')">
+            <div class="swatch-color" style="background:#2563eb;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Dock CTA Blue</div>
+              <div class="swatch-hex"><span>#2563eb</span><span>--fbo-cta</span></div>
+              <div class="swatch-desc">Nút xác nhận chân trang</div>
+            </div>
+          </div>
+          <div class="swatch-card" onclick="copyToken('#fec020', '--fbo-brand-yellow')">
+            <div class="swatch-color" style="background:#fec020;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Brand Yellow</div>
+              <div class="swatch-hex"><span>#fec020</span><span>--fbo-brand-yellow</span></div>
+              <div class="swatch-desc">Màu vàng nhận diện phụ Finviet</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Semantic Status Colors -->
+      <div class="doc-card">
+        <div class="doc-card-header">
+          <div class="doc-card-title">🟢 Màu Trạng Thái & Ngữ Nghĩa (Semantic Status)</div>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch-card" onclick="copyToken('#079449', '--fbo-status-success')">
+            <div class="swatch-color" style="background:#079449;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Success (Thành công/Duyệt)</div>
+              <div class="swatch-hex"><span>#079449</span><span>--fbo-status-success</span></div>
+              <div class="swatch-desc">Đã duyệt thanh toán, Hoàn tất</div>
+            </div>
+          </div>
+          <div class="swatch-card" onclick="copyToken('#f97316', '--fbo-status-warning')">
+            <div class="swatch-color" style="background:#f97316;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Warning (Chờ xử lý/Bổ sung)</div>
+              <div class="swatch-hex"><span>#f97316</span><span>--fbo-status-warning</span></div>
+              <div class="swatch-desc">Chờ kích hoạt, Bổ sung hồ sơ</div>
+            </div>
+          </div>
+          <div class="swatch-card" onclick="copyToken('#ff4d4f', '--fbo-status-error')">
+            <div class="swatch-color" style="background:#ff4d4f;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Error (Từ chối/Thất bại)</div>
+              <div class="swatch-hex"><span>#ff4d4f</span><span>--fbo-status-error</span></div>
+              <div class="swatch-desc">Từ chối, Lỗi thanh toán, Hủy</div>
+            </div>
+          </div>
+          <div class="swatch-card" onclick="copyToken('#0070ce', '--fbo-status-info')">
+            <div class="swatch-color" style="background:#0070ce;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Info (Điều chỉnh/Hướng dẫn)</div>
+              <div class="swatch-hex"><span>#0070ce</span><span>--fbo-status-info</span></div>
+              <div class="swatch-desc">Điều chỉnh, Thông tin hướng dẫn</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Surfaces & Neutrals -->
+      <div class="doc-card">
+        <div class="doc-card-header">
+          <div class="doc-card-title">🏢 Bề Mặt & Trung Tính (Surfaces & Neutrals)</div>
+        </div>
+        <table class="token-table">
+          <thead>
+            <tr>
+              <th>Tên Token</th>
+              <th>Mã Hex / RGB</th>
+              <th>CSS Variable</th>
+              <th>Ứng dụng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Canvas Background</b></td>
+              <td><code>#f3f4f6</code> / rgb(243,244,246)</td>
+              <td><span class="token-chip">--fbo-surface-app</span></td>
+              <td>Nền tổng thể toàn bộ màn hình</td>
+            </tr>
+            <tr>
+              <td><b>Card Surface</b></td>
+              <td><code>#ffffff</code> / rgb(255,255,255)</td>
+              <td><span class="token-chip">--fbo-surface</span></td>
+              <td>Nền thẻ, form nhập, modal, sheet</td>
+            </tr>
+            <tr>
+              <td><b>Text Primary (Dark Ink)</b></td>
+              <td><code>#1f2937</code> / rgb(31,41,55)</td>
+              <td><span class="token-chip">--fbo-text</span></td>
+              <td>Chữ tiêu đề, nội dung chính, giá trị</td>
+            </tr>
+            <tr>
+              <td><b>Text Secondary (Muted)</b></td>
+              <td><code>#6b7280</code> / rgb(107,114,128)</td>
+              <td><span class="token-chip">--fbo-text-secondary</span></td>
+              <td>Nhãn phụ, caption, hướng dẫn mờ</td>
+            </tr>
+            <tr>
+              <td><b>Border Soft (Hairline)</b></td>
+              <td><code>#e8eaec</code> / rgb(232,234,236)</td>
+              <td><span class="token-chip">--fbo-border-soft</span></td>
+              <td>Viền phân cách thẻ card và divider</td>
+            </tr>
+            <tr>
+              <td><b>Border Input (Control)</b></td>
+              <td><code>#d1d5d9</code> / rgb(209,213,217)</td>
+              <td><span class="token-chip">--fbo-border</span></td>
+              <td>Viền ô nhập liệu TextField, Select</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═══════════ TAB 3: TYPOGRAPHY & SCALE ═══════════ -->
+    <section id="tab-typography" class="tab-section">
+      <div class="doc-card">
+        <div class="doc-card-header">
+          <div class="doc-card-title">✍️ Thang Đo Typography & Cỡ Chữ</div>
+        </div>
+        <div class="doc-card-desc">
+          Hệ thống sử dụng phông chữ <b>Helvetica Neue</b> và <b>Inter</b> (fallback <code>-apple-system</code>), tối ưu hóa tuyệt đối cho khả năng đọc tiếng Việt trên thiết bị di động.
+        </div>
+        <table class="token-table">
+          <thead>
+            <tr>
+              <th>Cỡ chữ (Size)</th>
+              <th>Line Height</th>
+              <th>Weight</th>
+              <th>Token</th>
+              <th>Mẫu hiển thị</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>24px</b></td>
+              <td>32px</td>
+              <td>700 Bold</td>
+              <td><span class="token-chip">--fbo-fs-xl</span></td>
+              <td><span style="font-size:24px; font-weight:700;">3,234,000đ</span></td>
+            </tr>
+            <tr>
+              <td><b>18px</b></td>
+              <td>24px</td>
+              <td>700 Bold</td>
+              <td><span class="token-chip">--fbo-fs-lg</span></td>
+              <td><span style="font-size:18px; font-weight:700;">Đăng ký hóa đơn điện tử & CKS</span></td>
+            </tr>
+            <tr>
+              <td><b>16px</b></td>
+              <td>24px</td>
+              <td>600 SemiBold</td>
+              <td><span class="token-chip">--fbo-fs-md</span></td>
+              <td><span style="font-size:16px; font-weight:600;">Combo HĐĐT & CKS - 1 năm</span></td>
+            </tr>
+            <tr>
+              <td><b>14px</b> (Chủ đạo)</td>
+              <td>22px</td>
+              <td>400 Regular / 500 Medium</td>
+              <td><span class="token-chip">--fbo-fs-sm</span></td>
+              <td><span style="font-size:14px;">Mã số thuế: 0314567890 · Cô Ba Lagi</span></td>
+            </tr>
+            <tr>
+              <td><b>12px</b></td>
+              <td>16px</td>
+              <td>400 Regular</td>
+              <td><span class="token-chip">--fbo-fs-xs</span></td>
+              <td><span style="font-size:12px; color:#6b7280;">Chấp nhận file JPG, PNG, tối đa 5MB</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Spacing & Radii -->
+      <div class="doc-card">
+        <div class="doc-card-header">
+          <div class="doc-card-title">📏 Khoảng Cách & Bo Góc (Spacing & Radii)</div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px;">
+          <div>
+            <h4 style="font-size:14px; margin-bottom:12px;">Thang khoảng cách (Spacing 4px base):</h4>
+            <div style="display:flex; flex-direction:column; gap:8px; font-size:13px;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span style="width:70px; font-family:var(--fbo-font-mono);">4px (XXS)</span>
+                <div style="width:4px; height:18px; background:var(--ds-primary);"></div>
+                <span style="color:#6b7280;">Padding icon, badge</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span style="width:70px; font-family:var(--fbo-font-mono);">8px (XS)</span>
+                <div style="width:8px; height:18px; background:var(--ds-primary);"></div>
+                <span style="color:#6b7280;">Khoảng cách hàng key-value</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span style="width:70px; font-family:var(--fbo-font-mono);">12px (SM)</span>
+                <div style="width:12px; height:18px; background:var(--ds-primary);"></div>
+                <span style="color:#6b7280;"><b>Padding Card & Page Gutter</b></span>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span style="width:70px; font-family:var(--fbo-font-mono);">16px (MD)</span>
+                <div style="width:16px; height:18px; background:var(--ds-primary);"></div>
+                <span style="color:#6b7280;">Khoảng cách giữa các Card</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h4 style="font-size:14px; margin-bottom:12px;">Bo góc (Border Radii):</h4>
+            <div style="display:flex; flex-direction:column; gap:8px; font-size:13px;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span style="width:70px; font-family:var(--fbo-font-mono);">6px / 8px</span>
+                <div style="width:36px; height:24px; border:1px solid #1677ff; border-radius:6px; background:#e6f4ff;"></div>
+                <span style="color:#6b7280;">Nút bấm & Ô nhập TextField</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span style="width:70px; font-family:var(--fbo-font-mono);"><b>12px</b></span>
+                <div style="width:36px; height:24px; border:1px solid #1677ff; border-radius:12px; background:#e6f4ff;"></div>
+                <span style="color:#6b7280;"><b>Thẻ gói cước & Thẻ danh sách (Card)</b></span>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span style="width:70px; font-family:var(--fbo-font-mono);">9999px</span>
+                <div style="width:36px; height:24px; border:1px solid #1677ff; border-radius:9999px; background:#e6f4ff;"></div>
+                <span style="color:#6b7280;">Ô tìm kiếm (SearchField) & Badge</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ TAB 4: THƯ VIỆN COMPONENTS ═══════════ -->
+    <section id="tab-components" class="tab-section">
+      
+      <!-- 1. Buttons -->
+      <div class="doc-card">
+        <div class="doc-card-header">
+          <div class="doc-card-title">🔘 1. Actions & Buttons (`AtomButton` / `.fbo-btn`)</div>
+        </div>
+        <div class="preview-box" style="gap:16px; flex-wrap:wrap;">
+          <button class="fbo-btn fbo-btn-primary">Nút Primary CTA</button>
+          <button class="fbo-btn fbo-btn-outlined">Nút Outlined</button>
+          <button class="fbo-btn fbo-btn-primary fbo-btn-sm">Nút Nhỏ (SM)</button>
+          <button class="fbo-btn fbo-btn-primary" disabled>Vô hiệu hóa</button>
+        </div>
+        <div class="code-snippet">
+          <button class="copy-btn" onclick="copySnippet(this)">Copy HTML</button>
+&lt;!-- Nút bấm chính --&gt;
+&lt;button class="fbo-btn fbo-btn-primary"&gt;Đăng ký mới&lt;/button&gt;
+&lt;button class="fbo-btn fbo-btn-outlined"&gt;Quay lại&lt;/button&gt;
+        </div>
+      </div>
+
+      <!-- 2. Form Inputs -->
+      <div class="doc-card">
+        <div class="doc-card-header">
+          <div class="doc-card-title">📝 2. Form Controls & Inputs (`TextField` / `TraCUMST`)</div>
+        </div>
+        <div class="preview-box" style="display:block; max-width:440px; margin:0 auto 16px;">
+          <div class="fbo-form-group">
+            <label class="fbo-label fbo-label-required">Mã số thuế</label>
+            <input type="text" class="fbo-input" value="0314567890" placeholder="Nhập mã số thuế..." />
+            <div class="fbo-input-helper">Hệ thống sẽ tự động tra cứu tên và địa chỉ công ty</div>
+          </div>
+          <div class="fbo-form-group">
+            <label class="fbo-label fbo-label-required">Email nhận hóa đơn</label>
+            <input type="email" class="fbo-input" placeholder="email@domain.com" />
+          </div>
+        </div>
+        <div class="code-snippet">
+          <button class="copy-btn" onclick="copySnippet(this)">Copy HTML</button>
+&lt;div class="fbo-form-group"&gt;
+  &lt;label class="fbo-label fbo-label-required"&gt;Mã số thuế&lt;/label&gt;
+  &lt;input type="text" class="fbo-input" placeholder="Nhập mã số thuế..." /&gt;
+  &lt;div class="fbo-input-helper"&gt;Hệ thống sẽ tự động tra cứu&lt;/div&gt;
+&lt;/div&gt;
+        </div>
+      </div>
+
+      <!-- 3. Cards & Product Blocks -->
+      <div class="doc-card">
+        <div class="doc-card-header">
+          <div class="doc-card-title">📦 3. Product Cards & Detail Rows (`CardNgKCKS` / `Lightening`)</div>
+        </div>
+        <div class="preview-box" style="display:block; max-width:390px; margin:0 auto 16px;">
+          <div class="fbo-card">
+            <div class="fbo-card-header">
+              <span class="fbo-card-title">Combo HĐĐT & CKS</span>
+              <span class="fbo-status fbo-status-success">Đã duyệt thanh toán</span>
+            </div>
+            <div class="fbo-kv-row">
+              <span class="fbo-kv-label">Mã yêu cầu</span>
+              <span class="fbo-kv-value" style="font-family:var(--fbo-font-mono);">#YCKT00234</span>
+            </div>
+            <div class="fbo-kv-row">
+              <span class="fbo-kv-label">Điểm bán</span>
+              <span class="fbo-kv-value">Cô Ba Lagi</span>
+            </div>
+            <div class="fbo-kv-row">
+              <span class="fbo-kv-label">Tổng tiền</span>
+              <span class="fbo-kv-value" style="color:var(--fbo-primary); font-weight:700;">3,234,000đ</span>
+            </div>
+          </div>
+        </div>
+        <div class="code-snippet">
+          <button class="copy-btn" onclick="copySnippet(this)">Copy HTML</button>
+&lt;div class="fbo-card"&gt;
+  &lt;div class="fbo-card-header"&gt;
+    &lt;span class="fbo-card-title"&gt;Combo HĐĐT & CKS&lt;/span&gt;
+    &lt;span class="fbo-status fbo-status-success"&gt;Đã duyệt thanh toán&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="fbo-kv-row"&gt;
+    &lt;span class="fbo-kv-label"&gt;Mã yêu cầu&lt;/span&gt;
+    &lt;span class="fbo-kv-value"&gt;#YCKT00234&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+        </div>
+      </div>
+
+      <!-- 4. Stepper & Alerts -->
+      <div class="doc-card">
+        <div class="doc-card-header">
+          <div class="doc-card-title">🚦 4. Stepper & Feedback Alerts (`Process` / `Alert`)</div>
+        </div>
+        <div class="preview-box" style="display:block; max-width:480px; margin:0 auto 16px;">
+          <div class="fbo-stepper" style="margin-bottom:16px;">
+            <div class="fbo-step-item completed">
+              <div class="fbo-step-circle">✓</div>
+              <div class="fbo-step-title">Chọn gói</div>
+            </div>
+            <div class="fbo-step-item active">
+              <div class="fbo-step-circle">2</div>
+              <div class="fbo-step-title">Thanh toán</div>
+            </div>
+            <div class="fbo-step-item">
+              <div class="fbo-step-circle">3</div>
+              <div class="fbo-step-title">Hồ sơ</div>
+            </div>
+            <div class="fbo-step-item">
+              <div class="fbo-step-circle">4</div>
+              <div class="fbo-step-title">Xử lý</div>
+            </div>
+          </div>
+
+          <div class="fbo-alert fbo-alert-info">
+            <span>ℹ️</span>
+            <div>Vui lòng kiểm tra lại chính xác số tiền chuyển khoản để hệ thống tự động duyệt.</div>
+          </div>
+          <div class="fbo-alert fbo-alert-warning">
+            <span>⚠️</span>
+            <div>Hồ sơ cần bổ sung ảnh CCCD mặt sau rõ nét trước 17:00.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ TAB 5: QUY CHUẨN NỘI DUNG ═══════════ -->
+    <section id="tab-content" class="tab-section">
+      <div class="doc-card">
+        <div class="doc-card-header">
+          <div class="doc-card-title">📋 Bộ Từ Vựng Trạng Thái Đóng (Closed Status Vocabulary)</div>
+        </div>
+        <div class="doc-card-desc">
+          Bộ từ vựng chuẩn được kiểm duyệt, tái sử dụng nguyên bản và không được tự ý dịch thoát nghĩa.
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:12px;">
+          <div style="padding:12px; border:1px solid #b7eb8f; background:#f6ffed; border-radius:6px;">
+            <b style="color:#079449;">🟢 Nhóm Thành Công / Đã Duyệt:</b>
+            <div style="font-size:13px; margin-top:6px; color:#1f2937;">
+              • Đã duyệt thanh toán<br>
+              • Đã kiểm tra hồ sơ<br>
+              • Hồ sơ hoàn tất<br>
+              • Thành công
+            </div>
+          </div>
+          <div style="padding:12px; border:1px solid #ffe58f; background:#fffbe6; border-radius:6px;">
+            <b style="color:#d46b08;">🟠 Nhóm Chờ Xử Lý / Bổ Sung:</b>
+            <div style="font-size:13px; margin-top:6px; color:#1f2937;">
+              • Chờ xử lý<br>
+              • Chờ kiểm tra thanh toán<br>
+              • Chờ kiểm tra hồ sơ<br>
+              • Chờ kích hoạt CKS<br>
+              • Chờ bổ sung tờ khai<br>
+              • Bổ sung thanh toán / Bổ sung hồ sơ<br>
+              • Hồ sơ đang xử lý<br>
+              • Cơ quan Thuế đang xử lý
+            </div>
+          </div>
+          <div style="padding:12px; border:1px solid #ffccc7; background:#fff2f0; border-radius:6px;">
+            <b style="color:#cf1322;">🔴 Nhóm Lỗi / Từ Chối:</b>
+            <div style="font-size:13px; margin-top:6px; color:#1f2937;">
+              • Từ chối<br>
+              • Hủy yêu cầu<br>
+              • Lỗi giao dịch
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">Đã copy vào bộ nhớ tạm!</div>
+
+  <script>
+    // Tab switching logic
+    const tabBtns = document.querySelectorAll('.nav-tab-btn');
+    const tabSections = document.querySelectorAll('.tab-section');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabId = btn.dataset.tab;
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabSections.forEach(s => s.classList.remove('active'));
+
+        btn.classList.add('active');
+        const targetSection = document.getElementById('tab-' + tabId);
+        if (targetSection) targetSection.classList.add('active');
+      });
+    });
+
+    // Toast & Copy functions
+    const toast = document.getElementById('toast');
+    function showToast(msg) {
+      toast.textContent = msg || 'Đã copy vào bộ nhớ tạm!';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1500);
+    }
+
+    function copyToken(hex, varName) {
+      const text = `${varName}: ${hex};`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => showToast(`Đã copy: ${text}`));
+      }
+    }
+
+    function copySnippet(btn) {
+      const pre = btn.parentElement;
+      const text = pre.innerText.replace('Copy HTML', '').trim();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => showToast('Đã copy code snippet!'));
+      }
+    }
+  </script>
+</body>
+</html>

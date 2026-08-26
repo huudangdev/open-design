@@ -1,5 +1,5 @@
 {
-  "buildCommand": "pnpm --filter @open-design/final-flow-board build || vite build && cp -r vendor _ds shared screens final-flow-board.html dist/ || true",
+  "buildCommand": "pnpm --filter @open-design/final-flow-board build || vite build && cp -r vendor _ds shared screens design-system final-flow-board.html design-system.html dist/ || true",
   "installCommand": "echo 'Skipping install'",
   "framework": null,
   "outputDirectory": "dist",
@@ -24,6 +24,24 @@
     },
     {
       "source": "/final-flow-board.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/design-system.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/design-system/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

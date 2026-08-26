@@ -71,8 +71,54 @@
   .group-label { position: absolute; font-size: 22px; font-weight: 700; color: #1f2937; letter-spacing: 0.01em; }
   .note-text { position: absolute; font-size: 13px; color: var(--board-muted); line-height: 1.5; }
 
-  .screen { position: absolute; background: #fff; border-radius: 4px;
-    box-shadow: 0 0 0 1px var(--board-border), 0 6px 20px rgba(15,23,42,0.10); overflow: hidden; }
+  /* ═══ Visual Zone Frames on Canvas ═════════════════════════════════ */
+  .zone-box {
+    position: absolute;
+    border: 2px dashed rgba(22, 119, 255, 0.28);
+    border-radius: 24px;
+    background: transparent !important;
+    pointer-events: none;
+    padding: 24px 28px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    z-index: 0;
+  }
+  .zone-box.zone-1 { border-color: rgba(22, 119, 255, 0.35); background: transparent !important; }
+  .zone-box.zone-2 { border-color: rgba(249, 115, 22, 0.35); background: transparent !important; }
+  .zone-box.zone-3 { border-color: rgba(147, 51, 234, 0.35); background: transparent !important; }
+  .zone-box.zone-4 { border-color: rgba(16, 185, 129, 0.35); background: transparent !important; }
+  .zone-box.zone-5 { border-color: rgba(99, 102, 241, 0.35); background: transparent !important; }
+  .zone-badge {
+    display: inline-flex;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .zone-1 .zone-badge { background: #e6f4ff; color: #1677ff; border: 1px solid #91caff; }
+  .zone-2 .zone-badge { background: #fff7ed; color: #ea580c; border: 1px solid #fdba74; }
+  .zone-3 .zone-badge { background: #f5f3ff; color: #9333ea; border: 1px solid #d8b4fe; }
+  .zone-4 .zone-badge { background: #f0fdf4; color: #16a34a; border: 1px solid #86efac; }
+  .zone-5 .zone-badge { background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; }
+
+  .zone-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+    margin-bottom: 3px;
+  }
+  .zone-desc {
+    font-size: 13px;
+    color: #64748b;
+  }
+  .screen { position: absolute; background: #ffffff !important; border-radius: 4px;
+    box-shadow: 0 0 0 1px var(--board-border), 0 6px 20px rgba(15,23,42,0.10); overflow: hidden; z-index: 10; isolation: isolate; }
   .screen.focused { box-shadow: 0 0 0 4px var(--board-blue), 0 10px 28px rgba(22,119,255,0.28); }
   .screen.dragging { box-shadow: 0 0 0 4px #00b4d8, 0 16px 36px rgba(0,180,216,0.35); opacity: 0.95; z-index: 1000 !important; }
   .screen .inner { position: absolute; left: 0; top: 0; }
@@ -359,6 +405,7 @@
     .complib .toprow, .complib .sections { grid-template-columns: 1fr; }
   }
 </style>
+<link rel="stylesheet" href="shared/board-widgets.css">
 </head>
 <body>
 
@@ -376,6 +423,7 @@
     <button class="ah-btn ghost" id="btn-reset-pos" title="Khôi phục vị trí các màn hình">↻ Reset vị trí</button>
     <button class="ah-btn ghost" id="btn-reset-wording" title="Khôi phục chữ ban đầu">↻ Reset chữ</button>
     <button class="ah-btn ghost" id="btn-lock-board" title="Khóa bảo mật board">🔒 Khóa board</button>
+    <button class="ah-btn" id="btn-show-code" data-od-id="show-screen-code" title="Xem toàn bộ mã nguồn của màn hình đang chọn" style="background:#1e293b;border-color:rgba(56,189,248,0.4);color:#38bdf8;">&lt;/&gt; Xem Code</button>
     <button class="ah-btn" id="btn-open" data-od-id="open-screen-tab">Mở màn tab riêng</button>
     <button class="ah-btn" id="btn-fit" data-od-id="fit-board">Xem toàn board</button>
   </div>
@@ -401,9 +449,7 @@
 <script src="vendor/react.production.min.js"></script>
 <script src="vendor/react-dom.production.min.js"></script>
 <script src="_ds/onboarding-cks-h-t-design-system-fe299226-f0a2-4bae-920b-7595c15ca406/_ds_bundle.js?v=1785840016"></script>
-
-
-
+<script src="shared/board-widgets.js"></script>
 <script>
 'use strict';
 const NS = window.OnboardingCKSHTDesignSystem_fe2992 || {};
@@ -538,129 +584,73 @@ function renderLockScreen() {
 
 function initBoard() {
   const SCREENS = [
-    { id: 'chon-goi-a',       name: 'Bước 1 · Chọn gói — Cá nhân (active)', meta: 'Combo + gói lẻ Cá nhân · 390×844',  kind: 'win',  rect: { x: 100,  y: 100,  w: 390, h: 844 },  bx: 80,   by: 140 },
-    { id: 'chon-goi-to-chuc', name: 'Bước 1 · Chọn gói — Tổ chức (active)', meta: 'Trạng thái chọn Tổ chức · 390×844', kind: 'win', rect: { x: 100, y: 1026, w: 390, h: 844 }, bx: 80, by: 1180 },
-    { id: 'chon-goi-b',       name: 'Bước 1 · Chọn gói — bản mở rộng',   meta: 'Danh sách gói đầy đủ · 390×1538', kind: 'win', rect: { x: 665, y: 100, w: 390, h: 1538 }, bx: 590,  by: 140 },
-    { id: 'thanh-toan',       name: 'Bước 2 · Thanh toán (khóa)',        meta: 'Chờ điền TT xuất hóa đơn · 390×844', kind: 'win', rect: { x: 1171, y: 100, w: 390, h: 844 }, bx: 1100, by: 140 },
-    { id: 'ma-qr',            name: 'Bước 2 · Mã QR thanh toán',         meta: '1,068,000đ · hiệu lực 29:59 · 390×788', kind: 'win', rect: { x: 1691, y: 100, w: 390, h: 788 }, bx: 1610, by: 140 },
-    { id: 'ds-yeu-cau',       name: 'Danh sách yêu cầu đăng ký',         meta: 'Đích luồng thanh toán thành công · 390×1324', kind: 'comp', comp: 'NgKCKSList',          w: 390, h: 1324, bx: 2120, by: 140, viewPath: 'ds-yeu-cau' },
-    { id: 'ds-yeu-cau-empty', name: 'DS yêu cầu đăng ký — trống',        meta: 'Edge case · chưa có yêu cầu · 390×844', kind: 'comp', comp: 'NgKCKSListEmpty',   w: 390, h: 844,  bx: 2630, by: 140, viewPath: 'entry-empty' },
-    { id: 'xuat-hoa-don',     name: 'Thông tin xuất hóa đơn',            meta: 'Đích của CTA trên màn Thanh toán · 390×891', kind: 'win', rect: { x: 1177, y: 1048, w: 390, h: 891 }, bx: 1100, by: 1180 },
-    { id: 'qldh',             name: 'Quản lý đơn hàng',                  meta: 'Đích khi thất bại / xem lịch sử đơn · 390×1324', kind: 'comp', comp: 'QuanLyDonHang',      w: 390, h: 1324, bx: 2120, by: 1800, viewPath: 'quan-ly-don-hang' },
-    { id: 'qldh-empty',       name: 'Quản lý đơn hàng — trống',          meta: 'Edge case · chưa có đơn nào · 390×844', kind: 'comp', comp: 'QuanLyDonHangEmpty', w: 390, h: 844,  bx: 2630, by: 1800, viewPath: 'quan-ly-don-hang-empty' },
-    { id: 'components-lib',   name: 'Components — DS Library',          meta: 'Trích xuất cho dev · bấm tile/chip để xem props/code', kind: 'custom', w: 2160, h: 1500, bx: 3240, by: 140 }
+    // LANE 1 (by: 220): Luồng Mua & Thanh Toán Chính
+    { id: 'chon-goi-a',       name: 'Bước 1 · Chọn gói — Cá nhân (active)', meta: 'Combo + gói lẻ Cá nhân · 390×844',  kind: 'win',  rect: { x: 100,  y: 100,  w: 390, h: 844 },  bx: 120,  by: 220 },
+    { id: 'chon-goi-to-chuc', name: 'Bước 1 · Chọn gói — Tổ chức (active)', meta: 'Trạng thái chọn Tổ chức · 390×844', kind: 'win', rect: { x: 100, y: 1026, w: 390, h: 844 }, bx: 120,  by: 1160 },
+    { id: 'chon-goi-b',       name: 'Bước 1 · Chọn gói — bản mở rộng',   meta: 'Danh sách gói đầy đủ · 390×1538', kind: 'win', rect: { x: 665, y: 100, w: 390, h: 1538 }, bx: 660,  by: 220 },
+    { id: 'thanh-toan',       name: 'Bước 2 · Thanh toán (khóa)',        meta: 'Chờ điền TT xuất hóa đơn · 390×844', kind: 'win', rect: { x: 1171, y: 100, w: 390, h: 844 }, bx: 1200, by: 220 },
+    { id: 'xuat-hoa-don',     name: 'Thông tin xuất hóa đơn',            meta: 'Đích của CTA trên màn Thanh toán · 390×891', kind: 'win', rect: { x: 1177, y: 1048, w: 390, h: 891 }, bx: 1200, by: 1160 },
+    { id: 'ma-qr',            name: 'Bước 2 · Mã QR thanh toán',         meta: '1,068,000đ · hiệu lực 29:59 · 390×788', kind: 'win', rect: { x: 1691, y: 100, w: 390, h: 788 }, bx: 1740, by: 220 },
+
+    // LANE 2 (by: 2320): Trang Chủ Điều Hướng & Gói Đang Dùng
+    { id: 'trang-chu-dieu-huong', name: 'Trang chủ điều hướng HĐĐT & CKS', meta: 'Màn hình chính khởi đầu · 3 mục chọn · 390×844', kind: 'entry-hub', w: 390, h: 844, bx: 120, by: 2320, src: 'screens/trang-chu-dieu-huong.html' },
+    { id: 'goi-dang-dung',        name: 'Danh sách gói đang dùng',          meta: 'Quản lý gói CKS & HĐĐT đang hoạt động · 390×844', kind: 'goi-dang-dung', w: 390, h: 844, bx: 660, by: 2320, src: 'screens/goi-dang-dung.html' },
+    { id: 'goi-dang-dung-empty',  name: 'Danh sách gói đang dùng — trống',  meta: 'Edge case · chưa có gói dịch vụ nào · 390×844', kind: 'goi-dang-dung-empty', w: 390, h: 844, bx: 1200, by: 2320, src: 'screens/goi-dang-dung-empty.html' },
+
+    // LANE 3 (by: 3400): Danh Sách Yêu Cầu Đăng Ký (Phiếu CKS & HĐĐT)
+    { id: 'ds-yeu-cau',       name: 'Danh sách yêu cầu đăng ký',         meta: 'Đích luồng thanh toán thành công · 390×1324', kind: 'comp', comp: 'NgKCKSList',          w: 390, h: 1324, bx: 120, by: 3400, viewPath: 'ds-yeu-cau' },
+    { id: 'bo-loc-mo',        name: 'Bộ lọc — mở trên màn danh sách',    meta: 'Bấm icon phễu → bottom sheet trên list · 390×844', kind: 'filter-on-list', w: 390, h: 844, bx: 660, by: 3400, src: 'screens/bo-loc-mo.html' },
+    { id: 'bo-loc-ket-qua',   name: 'Kết quả sau khi Áp dụng bộ lọc',    meta: 'Badge 2 · chip bar · 2 kết quả khớp lọc · 390×844', kind: 'filter-result', w: 390, h: 844, bx: 1200, by: 3400, src: 'screens/bo-loc-ket-qua.html' },
+    { id: 'ds-yeu-cau-empty', name: 'DS yêu cầu đăng ký — trống',        meta: 'Edge case · chưa có yêu cầu · 390×844', kind: 'comp', comp: 'NgKCKSListEmpty',   w: 390, h: 844,  bx: 1740, by: 3400, viewPath: 'entry-empty' },
+    { id: 'bo-loc-ds-yeu-cau', name: 'Bộ lọc — DS yêu cầu đăng ký (spec)', meta: 'UI spec · date range + 15 trạng thái · multi-select', kind: 'spec-panel', w: 1220, h: 1060, bx: 2280, by: 3400, src: 'screens/bo-loc-ds-yeu-cau.html' },
+
+    // LANE 4 (by: 4980): Quản Lý Đơn Hàng & Chi Tiết
+    { id: 'qldh',             name: 'Quản lý đơn hàng',                  meta: 'Đích khi thất bại / xem lịch sử đơn · 390×1324', kind: 'comp', comp: 'QuanLyDonHang',      w: 390, h: 1324, bx: 120, by: 4980, viewPath: 'quan-ly-don-hang' },
+    { id: 'bo-loc-qldh-mo',   name: 'Bộ lọc ĐH — mở trên màn Quản lý đơn hàng', meta: 'Date range + TT đơn hàng + TT thanh toán · 390×844', kind: 'filter-on-list', w: 390, h: 844, bx: 660, by: 4980, src: 'screens/bo-loc-qldh-mo.html' },
+    { id: 'bo-loc-qldh-ket-qua', name: 'Kết quả sau khi Áp dụng bộ lọc ĐH', meta: 'Badge 2 · chip bar · 2 đơn khớp lọc · 390×844', kind: 'filter-result-qldh', w: 390, h: 844, bx: 1200, by: 4980, src: 'screens/bo-loc-qldh-ket-qua.html' },
+    { id: 'qldh-empty',       name: 'Quản lý đơn hàng — trống',          meta: 'Edge case · chưa có đơn nào · 390×844', kind: 'comp', comp: 'QuanLyDonHangEmpty', w: 390, h: 844,  bx: 1740, by: 4980, src: 'screens/qldh-empty.html' },
+    { id: 'chi-tiet-don-hang', name: 'Chi tiết đơn hàng',                meta: 'Đầy đủ 5 khối thông tin chuẩn mẫu · 390×1340', kind: 'order-detail', w: 390, h: 1340, bx: 2280, by: 4980, src: 'screens/chi-tiet-don-hang.html' },
+
+    // ZONE 5 (Bên phải): Thư Viện Components & Design System
+    { id: 'components-lib',   name: 'Components — DS Library',          meta: 'Trích xuất cho dev · bấm tile/chip để xem props/code', kind: 'custom', w: 2160, h: 1500, bx: 3600, by: 3400 }
   ];
-  const FLOW = ['chon-goi-a', 'chon-goi-b', 'thanh-toan', 'ma-qr', 'ds-yeu-cau'];
+  const FLOW = ['chon-goi-a', 'chon-goi-b', 'thanh-toan', 'ma-qr'];
   const SEC_W = 13471, SEC_H = 3747;
-  const WORLD = { w: 5800, h: 3400 };
+  const WORLD = { w: 6000, h: 6600 };
 
   const content = document.getElementById('content');
   const viewport = document.getElementById('viewport');
   content.style.width = WORLD.w + 'px';
   content.style.height = WORLD.h + 'px';
 
-/* ═══ 2 · Nhãn nhóm + chú thích điều kiện ════════════════════════════ */
+/* ═══ 2 · Khung Phân Vùng (Zone Frames) + Chú thích ════════════════════ */
 function addDiv(cls, style, html) {
   const d = document.createElement('div');
   d.className = cls; Object.assign(d.style, style); d.innerHTML = html;
   content.appendChild(d); return d;
 }
-addDiv('group-label', { left: '80px',   top: '60px'  }, 'Luồng mua &amp; thanh toán chính');
-addDiv('group-label', { left: '2120px', top: '60px'  }, 'Danh sách yêu cầu đăng ký (Đích khi thanh toán thành công)');
-addDiv('group-label', { left: '2120px', top: '1720px' }, 'Quản lý đơn hàng &amp; Trạng thái đơn hàng');
-addDiv('group-label', { left: '3240px', top: '60px'  }, 'Components — Design System (preview trực tiếp · bấm để xem thuộc tính/code)');
-addDiv('note-text',  { left: '80px',   top: '2040px', width: '360px' }, 'Nhánh loại chữ ký số: Chọn thẻ "Tổ chức" → màn hình hiển thị trạng thái active cho Doanh nghiệp / Hộ kinh doanh');
-addDiv('note-text',  { left: '1550px', top: '1240px', width: '300px' }, 'CTA "Điền thông tin xuất hóa đơn ngay &gt;" trên panel khóa đưa sang màn này; điền xong quay lại — mở khóa thanh toán');
-addDiv('note-text',  { left: '1610px', top: '1000px', width: '380px' }, 'Luồng Mã QR thanh toán:<br/>• Thanh toán thành công ➔ chuyển tới <b>Danh sách yêu cầu đăng ký</b> (màn trên).<br/>• Ngược lại / Thất bại / Hủy ➔ chuyển xuống <b>Quản lý đơn hàng</b> (màn dưới).');
-addDiv('note-text',  { left: '2630px', top: '1030px', width: '300px' }, 'Edge case: Chưa có bất kỳ yêu cầu đăng ký nào → hiển thị giao diện trống');
-addDiv('note-text',  { left: '2630px', top: '2690px', width: '300px' }, 'Edge case: Cửa hàng chưa có đơn hàng nào → hiển thị giao diện trống');
 
-addDiv('status-legend-card', {
-  position: 'absolute',
-  zIndex: '10000',
-  left: '3240px',
-  top: '1680px',
-  width: '350px',
-  backgroundColor: 'rgb(255,255,255)',
-  border: '1px solid rgb(229,231,235)',
-  borderRadius: '12px',
-  padding: '20px',
-  boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
-  fontFamily: '"Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-  color: 'rgb(27,38,59)'
-}, `
-  <h3 style="margin:0 0 16px 0;font-size:14px;font-weight:700;color:rgb(27,38,59);border-bottom:1px solid rgb(243,244,246);padding-bottom:10px;text-transform:uppercase;letter-spacing:0.03em;">BẢNG QUY CHUẨN TRẠNG THÁI</h3>
-  
-  <div style="margin-bottom:16px;">
-    <h4 style="margin:0 0 8px 0;font-size:11px;color:rgb(107,114,128);text-transform:uppercase;letter-spacing:0.02em;">1. Trạng thái đơn hàng (Quản lý đơn hàng)</h4>
-    <div style="display:flex;flex-direction:column;gap:6px;">
-      <div style="display:flex;justify-content:between;align-items:center;justify-content:space-between;">
-        <span style="font-size:13px;font-weight:500;">Chờ thanh toán</span>
-        <span style="font-size:11px;font-weight:600;color:rgb(180,83,9);background-color:rgb(254,243,199);padding:4px 8px;border-radius:6px;">Chờ thanh toán</span>
-      </div>
-      <div style="display:flex;justify-content:between;align-items:center;justify-content:space-between;">
-        <span style="font-size:13px;font-weight:500;">Đã kích hoạt</span>
-        <span style="font-size:11px;font-weight:600;color:rgb(22,163,74);background-color:rgb(220,252,231);padding:4px 8px;border-radius:6px;">Đã kích hoạt</span>
-      </div>
-    </div>
-  </div>
+addDiv('zone-box zone-1', { left: '60px',   top: '40px',   width: '2130px', height: '2060px' }, '<div class="zone-badge">ZONE 1</div><div class="zone-title">LUỒNG MUA &amp; THANH TOÁN CHÍNH</div><div class="zone-desc">Bước 1 Chọn gói (Cá nhân / Mở rộng / Tổ chức) ➔ Bước 2 Thanh toán (Xuất HĐ) ➔ Mã QR thanh toán</div>');
+addDiv('zone-box zone-2', { left: '60px',   top: '2160px', width: '1590px', height: '1020px' }, '<div class="zone-badge">ZONE 2</div><div class="zone-title">TRANG CHỦ ĐIỀU HƯỚNG &amp; GÓI ĐANG DÙNG</div><div class="zone-desc">Điểm khởi đầu chọn luồng ➔ Tra cứu gói cước CKS &amp; HĐĐT đang hoạt động ➔ Trạng thái trống</div>');
+addDiv('zone-box zone-3', { left: '60px',   top: '3240px', width: '3480px', height: '1520px' }, '<div class="zone-badge">ZONE 3</div><div class="zone-title">DANH SÁCH YÊU CẦU ĐĂNG KÝ (PHIẾU CKS &amp; HĐĐT)</div><div class="zone-desc">Danh sách phiếu đăng ký ➔ Mở bộ lọc ➔ Kết quả lọc ➔ Trạng thái trống ➔ Bảng tra cứu Spec 15 trạng thái</div>');
+addDiv('zone-box zone-4', { left: '60px',   top: '4820px', width: '2670px', height: '1580px' }, '<div class="zone-badge">ZONE 4</div><div class="zone-title">QUẢN LÝ ĐƠN HÀNG &amp; CHI TIẾT SẢN PHẨM ĐÃ MUA</div><div class="zone-desc">Danh sách đơn hàng ➔ Mở bộ lọc đơn ➔ Kết quả lọc ➔ Đơn hàng trống ➔ Chi tiết đơn hàng (5 khối)</div>');
+addDiv('zone-box zone-5', { left: '3540px', top: '3240px', width: '2280px', height: '1720px' }, '<div class="zone-badge">ZONE 5</div><div class="zone-title">COMPONENTS LIBRARY &amp; DESIGN TOKENS</div><div class="zone-desc">190+ React components trích xuất từ Figma Fastboy.fig</div>');
 
-  <div style="margin-bottom:16px;">
-    <h4 style="margin:0 0 8px 0;font-size:11px;color:rgb(107,114,128);text-transform:uppercase;letter-spacing:0.02em;">2. Trạng thái thanh toán (Thanh toán &amp; Đơn hàng)</h4>
-    <div style="display:flex;flex-direction:column;gap:6px;">
-      <div style="display:flex;justify-content:between;align-items:center;justify-content:space-between;">
-        <span style="font-size:13px;font-weight:500;">Chưa thanh toán</span>
-        <span style="font-size:11px;font-weight:700;color:rgb(220,38,38);background-color:rgb(254,226,226);padding:4px 8px;border-radius:6px;">Chưa thanh toán</span>
-      </div>
-      <div style="display:flex;justify-content:between;align-items:center;justify-content:space-between;">
-        <span style="font-size:13px;font-weight:500;">Đã thanh toán</span>
-        <span style="font-size:11px;font-weight:700;color:rgb(22,163,74);background-color:rgb(220,252,231);padding:4px 8px;border-radius:6px;">Đã thanh toán</span>
-      </div>
-    </div>
-  </div>
+addDiv('note-text',  { left: '120px',  top: '2040px', width: '360px' }, 'Nhánh loại chữ ký số: Chọn thẻ "Tổ chức" → màn hình hiển thị trạng thái active cho Doanh nghiệp / Hộ kinh doanh');
+addDiv('note-text',  { left: '1200px', top: '2040px', width: '300px' }, 'CTA "Điền thông tin xuất hóa đơn ngay &gt;" trên panel khóa đưa sang màn này; điền xong quay lại — mở khóa thanh toán');
+addDiv('note-text',  { left: '1740px', top: '1040px', width: '380px' }, 'Luồng Mã QR thanh toán:<br/>• Quét mã thanh toán tự động đối soát giao dịch realtime.');
+addDiv('note-text',  { left: '1740px', top: '4280px', width: '300px' }, 'Edge case: Chưa có bất kỳ yêu cầu đăng ký nào → hiển thị giao diện trống');
+addDiv('note-text',  { left: '660px',  top: '4280px', width: '620px' }, 'Luồng bộ lọc: bấm icon phễu trên màn <b>Danh sách yêu cầu</b> → mở bottom sheet Bộ lọc → bấm <b>Áp dụng (2)</b>.');
+addDiv('note-text',  { left: '1740px', top: '6340px', width: '300px' }, 'Edge case: Cửa hàng chưa có đơn hàng nào → hiển thị giao diện trống');
+addDiv('note-text',  { left: '660px',  top: '6340px', width: '620px' }, 'Luồng bộ lọc đơn hàng: bấm icon phễu trên màn <b>Quản lý đơn hàng</b> → bottom sheet gồm Khoảng thời gian + Trạng thái.');
 
-  <div>
-    <h4 style="margin:0 0 8px 0;font-size:11px;color:rgb(107,114,128);text-transform:uppercase;letter-spacing:0.02em;">3. Trạng thái yêu cầu (DS Yêu cầu)</h4>
-    <div style="display:flex;flex-direction:column;gap:6px;">
-      <div style="display:flex;justify-content:between;align-items:center;justify-content:space-between;">
-        <span style="font-size:13px;font-weight:500;">Chờ xử lý</span>
-        <span style="font-size:11px;font-weight:600;color:rgb(37,99,235);background-color:rgb(219,234,254);padding:4px 8px;border-radius:6px;">Chờ xử lý</span>
-      </div>
-      <div style="display:flex;justify-content:between;align-items:center;justify-content:space-between;">
-        <span style="font-size:13px;font-weight:500;">Từ chối</span>
-        <span style="font-size:11px;font-weight:600;color:rgb(220,38,38);background-color:rgb(254,226,226);padding:4px 8px;border-radius:6px;">Từ chối</span>
-      </div>
-      <div style="display:flex;justify-content:between;align-items:center;justify-content:space-between;">
-        <span style="font-size:13px;font-weight:500;">Duyệt thanh toán &amp; Hồ sơ</span>
-        <span style="font-size:11px;font-weight:600;color:rgb(22,163,74);background-color:rgb(220,252,231);padding:4px 8px;border-radius:6px;">Đã duyệt th.toán</span>
-      </div>
-    </div>
-  </div>
-`);
+const connectorSVG = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+connectorSVG.setAttribute('width', WORLD.w); connectorSVG.setAttribute('height', WORLD.h);
+connectorSVG.setAttribute('id', 'flow-connectors');
+connectorSVG.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:25;';
+content.appendChild(connectorSVG);
 
-/* ═══ 3 · Mũi tên luồng (solid = luồng chuẩn, dashed = nhánh/edge case) */
-const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-svg.setAttribute('width', WORLD.w); svg.setAttribute('height', WORLD.h);
-svg.setAttribute('id', 'flow-connectors');
-svg.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;overflow:visible';
-svg.innerHTML =
-  '<defs>' +
-  '<marker id="fa" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L11 6L1 11Z" fill="rgb(22,119,255)"/></marker>' +
-  '<marker id="fg" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L11 6L1 11Z" fill="rgb(107,114,128)"/></marker>' +
-  '</defs>' +
-  '<path d="M470 560 C530 560, 530 560, 590 560" fill="none" stroke="rgb(22,119,255)" stroke-width="4" marker-end="url(#fa)"/><circle cx="470" cy="560" r="6" fill="rgb(22,119,255)"/>' +
-  '<path d="M275 988 C275 1080, 275 1080, 275 1176" fill="none" stroke="rgb(107,114,128)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fg)"/><circle cx="275" cy="988" r="5" fill="rgb(107,114,128)"/>' +
-  '<path d="M980 560 C1040 560, 1040 560, 1100 560" fill="none" stroke="rgb(22,119,255)" stroke-width="4" marker-end="url(#fa)"/><circle cx="980" cy="560" r="6" fill="rgb(22,119,255)"/>' +
-  '<path d="M1490 560 C1550 560, 1550 560, 1610 560" fill="none" stroke="rgb(22,119,255)" stroke-width="4" marker-end="url(#fa)"/><circle cx="1490" cy="560" r="6" fill="rgb(22,119,255)"/>' +
-  '<path d="M2000 560 C2060 560, 2060 560, 2120 560" fill="none" stroke="rgb(22,119,255)" stroke-width="4" marker-end="url(#fa)"/><circle cx="2000" cy="560" r="6" fill="rgb(22,119,255)"/>' +
-  '<path d="M2510 560 C2570 560, 2570 560, 2630 560" fill="none" stroke="rgb(107,114,128)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fg)"/><circle cx="2510" cy="560" r="5" fill="rgb(107,114,128)"/>' +
-  '<path d="M1295 988 C1295 1080, 1295 1080, 1295 1176" fill="none" stroke="rgb(107,114,128)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fg)"/><circle cx="1295" cy="988" r="5" fill="rgb(107,114,128)"/>' +
-  '<path d="M1805 890 C1805 1350, 1805 1800, 2110 1800" fill="none" stroke="rgb(107,114,128)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fg)"/><circle cx="1805" cy="890" r="5" fill="rgb(107,114,128)"/>' +
-  '<path d="M2510 2220 C2570 2220, 2570 2220, 2630 2220" fill="none" stroke="rgb(107,114,128)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fg)"/><circle cx="2510" cy="2220" r="5" fill="rgb(107,114,128)"/>';
-content.appendChild(svg);
-
-/* ═══ 4 · Dựng màn hình & Components Library ══════════════════════════ */
-const POS_KEY = 'od_final_board_positions';
+const POS_KEY = 'od_final_board_positions_v4';
 const WORDING_KEY = 'od_final_board_text_edits';
 
 let savedPositions = {};
@@ -691,48 +681,70 @@ function updateConnectors() {
   const tt = getScreenPos('thanh-toan');
   const qr = getScreenPos('ma-qr');
   const xhd = getScreenPos('xuat-hoa-don');
+  const hub = getScreenPos('trang-chu-dieu-huong');
   const yc = getScreenPos('ds-yeu-cau');
   const yce = getScreenPos('ds-yeu-cau-empty');
   const qldh = getScreenPos('qldh');
   const qldhe = getScreenPos('qldh-empty');
-
-  const connectorSVG = document.getElementById('flow-connectors');
-  if (!connectorSVG) return;
+  const ctdh = getScreenPos('chi-tiet-don-hang');
 
   connectorSVG.innerHTML =
     '<defs>' +
     '<marker id="fa" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L11 6L1 11Z" fill="rgb(22,119,255)"/></marker>' +
     '<marker id="fg" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L11 6L1 11Z" fill="rgb(107,114,128)"/></marker>' +
-    '</defs>' +
-    `<path d="M${a.x+a.w} ${a.cy} C${a.x+a.w+60} ${a.cy}, ${b.x-60} ${b.cy}, ${b.x} ${b.cy}" fill="none" stroke="rgb(22,119,255)" stroke-width="4" marker-end="url(#fa)"/><circle cx="${a.x+a.w}" cy="${a.cy}" r="6" fill="rgb(22,119,255)"/>` +
-    `<path d="M${a.cx} ${a.y+a.h} C${a.cx} ${a.y+a.h+80}, ${tc.cx} ${tc.y-80}, ${tc.cx} ${tc.y}" fill="none" stroke="rgb(107,114,128)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fg)"/><circle cx="${a.cx}" cy="${a.y+a.h}" r="5" fill="rgb(107,114,128)"/>` +
-    `<path d="M${b.x+b.w} ${tt.cy} C${b.x+b.w+60} ${tt.cy}, ${tt.x-60} ${tt.cy}, ${tt.x} ${tt.cy}" fill="none" stroke="rgb(22,119,255)" stroke-width="4" marker-end="url(#fa)"/><circle cx="${b.x+b.w}" cy="${tt.cy}" r="6" fill="rgb(22,119,255)"/>` +
-    `<path d="M${tt.x+tt.w} ${tt.cy} C${tt.x+tt.w+60} ${tt.cy}, ${qr.x-60} ${qr.cy}, ${qr.x} ${qr.cy}" fill="none" stroke="rgb(22,119,255)" stroke-width="4" marker-end="url(#fa)"/><circle cx="${tt.x+tt.w}" cy="${tt.cy}" r="6" fill="rgb(22,119,255)"/>` +
-    `<path d="M${qr.x+qr.w} ${qr.cy} C${qr.x+qr.w+60} ${qr.cy}, ${yc.x-60} ${yc.cy}, ${yc.x} ${yc.cy}" fill="none" stroke="rgb(22,119,255)" stroke-width="4" marker-end="url(#fa)"/><circle cx="${qr.x+qr.w}" cy="${qr.cy}" r="6" fill="rgb(22,119,255)"/>` +
-    `<path d="M${tt.cx} ${tt.y+tt.h} C${tt.cx} ${tt.y+tt.h+80}, ${xhd.cx} ${xhd.y-80}, ${xhd.cx} ${xhd.y}" fill="none" stroke="rgb(107,114,128)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fg)"/><circle cx="${tt.cx}" cy="${tt.y+tt.h}" r="5" fill="rgb(107,114,128)"/>` +
-    `<path d="M${qr.cx} ${qr.y+qr.h} C${qr.cx} ${qr.y+qr.h+200}, ${qldh.x-80} ${qldh.cy}, ${qldh.x} ${qldh.cy}" fill="none" stroke="rgb(107,114,128)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fg)"/><circle cx="${qr.cx}" cy="${qr.y+qr.h}" r="5" fill="rgb(107,114,128)"/>` +
-    `<path d="M${yc.x+yc.w} ${yce.cy} C${yc.x+yc.w+60} ${yce.cy}, ${yce.x-60} ${yce.cy}, ${yce.x} ${yce.cy}" fill="none" stroke="rgb(107,114,128)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fg)"/><circle cx="${yc.x+yc.w}" cy="${yce.cy}" r="5" fill="rgb(107,114,128)"/>` +
-    `<path d="M${qldh.x+qldh.w} ${qldhe.cy} C${qldh.x+qldh.w+60} ${qldhe.cy}, ${qldhe.x-60} ${qldhe.cy}, ${qldhe.x} ${qldhe.cy}" fill="none" stroke="rgb(107,114,128)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fg)"/><circle cx="${qldh.x+qldh.w}" cy="${qldhe.cy}" r="5" fill="rgb(107,114,128)"/>`;
-}
-updateConnectors();
+    '<marker id="fp" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L11 6L1 11Z" fill="rgb(147,51,234)"/></marker>' +
+    // Zone 1: Luồng mua & thanh toán (Straight horizontal & vertical drop)
+    `<path d="M${a.x+a.w} ${a.cy} L${b.x} ${a.cy}" fill="none" stroke="rgb(22,119,255)" stroke-width="4" marker-end="url(#fa)"/><circle cx="${a.x+a.w}" cy="${a.cy}" r="6" fill="rgb(22,119,255)"/>` +
+    `<path d="M${a.cx} ${a.y+a.h} L${tc.cx} ${tc.y}" fill="none" stroke="rgb(107,114,128)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fg)"/><circle cx="${a.cx}" cy="${a.y+a.h}" r="5" fill="rgb(107,114,128)"/>` +
+    `<path d="M${b.x+b.w} ${tt.cy} L${tt.x} ${tt.cy}" fill="none" stroke="rgb(22,119,255)" stroke-width="4" marker-end="url(#fa)"/><circle cx="${b.x+b.w}" cy="${tt.cy}" r="6" fill="rgb(22,119,255)"/>` +
+    `<path d="M${tt.x+tt.w} ${tt.cy} L${qr.x} ${tt.cy}" fill="none" stroke="rgb(22,119,255)" stroke-width="4" marker-end="url(#fa)"/><circle cx="${tt.x+tt.w}" cy="${tt.cy}" r="6" fill="rgb(22,119,255)"/>` +
+    `<path d="M${tt.cx} ${tt.y+tt.h} L${xhd.cx} ${xhd.y}" fill="none" stroke="rgb(107,114,128)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fg)"/><circle cx="${tt.cx}" cy="${tt.y+tt.h}" r="5" fill="rgb(107,114,128)"/>` +
 
+    // Zone 2: Trang chủ điều hướng ➔ Gói đang dùng ➔ Gói trống
+    `<path d="M${hub.x+hub.w} ${hub.cy} L${gdd.x} ${gdd.cy}" fill="none" stroke="rgb(5,150,105)" stroke-width="4" marker-end="url(#fa)"/><circle cx="${hub.x+hub.w}" cy="${hub.cy}" r="6" fill="rgb(5,150,105)"/>` +
+    `<path d="M${gdd.x+gdd.w} ${gdd.cy} L${gdde.x} ${gdde.cy}" fill="none" stroke="rgb(107,114,128)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fg)"/><circle cx="${gdd.x+gdd.w}" cy="${gdd.cy}" r="5" fill="rgb(107,114,128)"/>` +
+
+    // Zone 3: DS yêu cầu đăng ký ➔ Mở lọc ➔ Kết quả lọc ➔ DS trống ➔ Spec
+    `<path d="M${yc.x+yc.w} ${fltA.cy} L${fltA.x} ${fltA.cy}" fill="none" stroke="rgb(107,114,128)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fg)"/><circle cx="${yc.x+yc.w}" cy="${fltA.cy}" r="5" fill="rgb(107,114,128)"/>` +
+    `<path d="M${fltA.x+fltA.w} ${fltA.cy} L${fltB.x} ${fltB.cy}" fill="none" stroke="rgb(22,119,255)" stroke-width="4" marker-end="url(#fa)"/><circle cx="${fltA.x+fltA.w}" cy="${fltA.cy}" r="6" fill="rgb(22,119,255)"/>` +
+    `<path d="M${fltB.x+fltB.w} ${fltB.cy} L${yce.x} ${yce.cy}" fill="none" stroke="rgb(107,114,128)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fg)"/><circle cx="${fltB.x+fltB.w}" cy="${fltB.cy}" r="5" fill="rgb(107,114,128)"/>` +
+    `<path d="M${yce.x+yce.w} ${yce.cy} L${flt0.x} ${flt0.cy}" fill="none" stroke="rgb(107,114,128)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fg)"/><circle cx="${yce.x+yce.w}" cy="${flt0.cy}" r="5" fill="rgb(107,114,128)"/>` +
+
+    // Zone 4: Quản lý đơn hàng ➔ Mở lọc ĐH ➔ Kết quả lọc ĐH ➔ Đơn trống ➔ Chi tiết đơn hàng
+    `<path d="M${qldh.x+qldh.w} ${qA.cy} L${qA.x} ${qA.cy}" fill="none" stroke="rgb(107,114,128)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fg)"/><circle cx="${qldh.x+qldh.w}" cy="${qA.cy}" r="5" fill="rgb(107,114,128)"/>` +
+    `<path d="M${qA.x+qA.w} ${qA.cy} L${qB.x} ${qB.cy}" fill="none" stroke="rgb(22,119,255)" stroke-width="4" marker-end="url(#fa)"/><circle cx="${qA.x+qA.w}" cy="${qA.cy}" r="6" fill="rgb(22,119,255)"/>` +
+    `<path d="M${qB.x+qB.w} ${qB.cy} L${qldhe.x} ${qldhe.cy}" fill="none" stroke="rgb(107,114,128)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fg)"/><circle cx="${qB.x+qB.w}" cy="${qB.cy}" r="5" fill="rgb(107,114,128)"/>` +
+    `<path d="M${qldhe.x+qldhe.w} ${qldhe.cy} L${ctdh.x} ${qldhe.cy}" fill="none" stroke="rgb(22,119,255)" stroke-width="4" marker-end="url(#fa)"/><circle cx="${qldhe.x+qldhe.w}" cy="${qldhe.cy}" r="6" fill="rgb(22,119,255)"/>`;
+updateConnectors();
 const panel = document.getElementById('panel');
 let selected = null;
 const els = {};
 const labelEls = {};
 
 SCREENS.forEach(s => {
-  const lbl = addDiv('note-label', { left: s.bx + 'px', top: (s.by - 34) + 'px' }, `<span class="drag-icon">⋮⋮</span> ${s.name}`);
+  const lbl = addDiv('note-label', { left: s.bx + 'px', top: (s.by - 34) + 'px' }, `<span class="drag-icon">⋮⋮</span> ${s.name} <button class="code-btn" title="Xem toàn bộ mã nguồn HTML/React của màn hình này">&lt;/&gt; Code</button>`);
   lbl.id = 'nl-' + s.id;
   lbl.title = 'Kéo thả thẻ này để di chuyển màn hình';
   labelEls[s.id] = lbl;
 
   lbl.addEventListener('mousedown', e => {
+    if (e.target.closest('.code-btn')) return;
     e.stopPropagation();
     e.preventDefault();
     startDragScreen(s, e);
   });
 
+  const codeBtn = lbl.querySelector('.code-btn');
+  if (codeBtn) {
+    codeBtn.addEventListener('mousedown', e => { e.stopPropagation(); });
+    codeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      e.preventDefault();
+      if (window.ODWidgets && window.ODWidgets.openScreenCodeInspector) {
+        window.ODWidgets.openScreenCodeInspector(s);
+      }
+    });
+  }
   const scr = document.createElement('div');
   scr.className = 'screen';
   scr.id = 'scr-' + s.id;
@@ -1061,13 +1073,16 @@ function select(id) {
   if (els[id]) els[id].classList.add('focused');
   const pi = document.getElementById('pi-' + id);
   if (pi) pi.classList.add('active');
+
+  // Tự động mở và hiển thị code của màn hình được click sang drawer góc phải
+  const s = SCREENS.find(x => x.id === id);
+  if (s && window.ODWidgets && window.ODWidgets.openScreenCodeInspector) {
+    window.ODWidgets.openScreenCodeInspector(s);
+  }
 }
 SCREENS.forEach(s => {
   els[s.id].addEventListener('click', () => {
-    if (!flowRun) { select(s.id); return; }
-    const i = FLOW.indexOf(s.id);
-    if (i >= 0 && i < FLOW.length - 1) { select(FLOW[i + 1]); focus(FLOW[i + 1]); }
-    else select(s.id);
+    select(s.id);
   });
 });
 let demoTimer = null;
@@ -1084,7 +1099,17 @@ btnDemo.addEventListener('click', () => {
   }, 1800);
 });
 
-/* ═══ 7 · Mở màn hình — tab riêng ═════════════════════════════════════ */
+/* ═══ 7 · Xem Code Màn Hình + Mở tab riêng ════════════════════════════ */
+const btnShowCode = document.getElementById('btn-show-code');
+if (btnShowCode) {
+  btnShowCode.addEventListener('click', () => {
+    const s = SCREENS.find(x => x.id === selected) || SCREENS[0];
+    if (s && window.ODWidgets && window.ODWidgets.openScreenCodeInspector) {
+      window.ODWidgets.openScreenCodeInspector(s);
+    }
+  });
+}
+
 document.getElementById('btn-open').addEventListener('click', () => {
   if (!selected) { alert('Chọn một màn hình trước (tắt "Chạy thử luồng" rồi bấm màn hình, hoặc chọn ở danh sách bên trái).'); return; }
   const s = SCREENS.find(x => x.id === selected);
@@ -1520,6 +1545,7 @@ if (btnLockBoard) {
 
 fitAll();
 } // end initBoard
+}
 </script>
 
 </body>

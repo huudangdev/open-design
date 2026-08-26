@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 3334 --host",
-    "build": "vite build && cp -r vendor _ds shared screens final-flow-board.html dist/",
+    "build": "vite build && cp -r vendor _ds shared screens design-system final-flow-board.html design-system.html dist/",
     "preview": "vite preview --port 3334"
   },
   "devDependencies": {

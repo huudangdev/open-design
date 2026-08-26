@@ -1,0 +1,98 @@
+/**
+ * Finviet HĐĐT & CKS — Design System Tokens
+ * Source: Fastboy.fig & fig-tokens.css
+ */
+
+:root {
+  /* ═══ 1. Color Tokens — Brand & Interactive ═══ */
+  --fbo-brand-blue: #1677ff;
+  --fbo-brand-yellow: #fec020;
+  --fbo-header-blue: #0070ce;
+  --fbo-header-blue-light: #0088fe;
+
+  --fbo-primary: #1677ff;
+  --fbo-primary-hover: #4096ff;
+  --fbo-primary-active: #0958d9;
+  --fbo-primary-bg: #e6f4ff;
+  --fbo-cta: #2563eb;
+
+  /* ═══ 2. Color Tokens — Surfaces & Canvas ═══ */
+  --fbo-surface: #ffffff;
+  --fbo-surface-app: #f3f4f6;
+  --fbo-surface-muted: #f4f5f6;
+  --fbo-surface-info: #f0f8ff;
+  --fbo-surface-warning: #fffbe6;
+  --fbo-surface-error: #fff2f0;
+  --fbo-surface-success: #f6ffed;
+
+  /* ═══ 3. Color Tokens — Typography ═══ */
+  --fbo-text: #1f2937;
+  --fbo-text-strong: #18181b;
+  --fbo-text-secondary: #6b7280;
+  --fbo-text-tertiary: #8c8c8c;
+  --fbo-text-link: #1677ff;
+  --fbo-text-link-hover: #0070ce;
+
+  /* ═══ 4. Color Tokens — Semantic Status ═══ */
+  --fbo-status-success: #079449;
+  --fbo-status-success-border: #b7eb8f;
+  --fbo-status-warning: #f97316;
+  --fbo-status-warning-border: #ffe58f;
+  --fbo-status-error: #ff4d4f;
+  --fbo-status-error-border: #ffccc7;
+  --fbo-status-info: #0070ce;
+  --fbo-status-info-border: #91caff;
+
+  /* ═══ 5. Borders & Hairlines ═══ */
+  --fbo-border: #d1d5d9;
+  --fbo-border-soft: #e8eaec;
+  --fbo-border-strong: #b9c1c7;
+  --fbo-divider: #e2e8f0;
+
+  /* ═══ 6. Typography Scale ═══ */
+  --fbo-font-family: "Helvetica Neue", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fbo-font-mono: SFMono-Regular, Consolas, Menlo, Monaco, monospace;
+
+  --fbo-fs-xs: 12px;
+  --fbo-fs-caption: 13px;
+  --fbo-fs-sm: 14px;
+  --fbo-fs-md: 16px;
+  --fbo-fs-lg: 18px;
+  --fbo-fs-xl: 24px;
+
+  --fbo-lh-xs: 16px;
+  --fbo-lh-sm: 20px;
+  --fbo-lh-md: 22px;
+  --fbo-lh-lg: 24px;
+  --fbo-lh-xl: 32px;
+
+  /* ═══ 7. Spacing Grid ═══ */
+  --fbo-space-xxs: 4px;
+  --fbo-space-xs: 8px;
+  --fbo-space-sm: 12px;
+  --fbo-space-md: 16px;
+  --fbo-space-lg: 20px;
+  --fbo-space-xl: 24px;
+  --fbo-space-2xl: 32px;
+
+  /* ═══ 8. Radii ═══ */
+  --fbo-radius-xs: 2px;
+  --fbo-radius-sm: 4px;
+  --fbo-radius: 6px;
+  --fbo-radius-lg: 8px;
+  --fbo-radius-card: 12px;
+  --fbo-radius-xl: 16px;
+  --fbo-radius-device: 40px;
+  --fbo-radius-full: 9999px;
+
+  /* ═══ 9. Control Heights ═══ */
+  --fbo-control-sm: 24px;
+  --fbo-control: 32px;
+  --fbo-control-lg: 40px;
+
+  /* ═══ 10. Elevation & Focus ═══ */
+  --fbo-shadow-card: 0px 2px 8px rgba(0, 0, 0, 0.02);
+  --fbo-shadow-store: 0px 2px 6px 2px rgba(191, 191, 191, 0.25);
+  --fbo-shadow-dock: 0px -2px 8px rgba(0, 0, 0, 0.06);
+  --fbo-focus-ring: 0 0 0 2px rgba(5, 145, 255, 0.1);
+}

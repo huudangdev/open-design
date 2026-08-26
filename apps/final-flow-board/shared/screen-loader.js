@@ -43,6 +43,22 @@
       inner.appendChild(clone);
       root.appendChild(inner);
       staging.remove();
+
+      // Màn Chọn gói: Thêm nút Quay lại + Tiếp tục fix bottom chuẩn design system
+      if (cfg.id === 'chon-goi-a' || cfg.id === 'chon-goi-to-chuc') {
+        const dock = document.createElement('div');
+        dock.className = 'fbo-bottom-dock-2btn';
+        dock.style.cssText = 'position:absolute;left:0;right:0;bottom:0;height:98px;background:#ffffff;border-top:1px solid #d3d9e0;display:flex;flex-direction:column;z-index:99;box-sizing:border-box;font-family:"Helvetica Neue",Inter,-apple-system,sans-serif;';
+        dock.innerHTML =
+          '<div style="display:flex;gap:8px;padding:12px 16px 0;align-items:center;box-sizing:border-box;">' +
+            '<button class="fbo-dock-btn-back" style="flex:1;height:40px;border-radius:8px;border:1px solid #d1d5d9;background:#ffffff;color:#1f2937;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;transition:all 0.15s;outline:none;" onmouseover="this.style.borderColor=\'#1677ff\';this.style.color=\'#1677ff\'" onmouseout="this.style.borderColor=\'#d1d5d9\';this.style.color=\'#1f2937\'" onclick="if(window.parent&&window.parent.__ODBoard&&window.parent.__ODBoard.selectAndFocus){window.parent.__ODBoard.selectAndFocus(\'qldh\')}else{history.back()}">Quay lại</button>' +
+            '<button class="fbo-dock-btn-next" style="flex:1;height:40px;border-radius:8px;border:1px solid #1677ff;background:#1677ff;color:#ffffff;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;transition:all 0.15s;outline:none;" onmouseover="this.style.background=\'#4096ff\'" onmouseout="this.style.background=\'#1677ff\'" onclick="if(window.parent&&window.parent.__ODBoard&&window.parent.__ODBoard.selectAndFocus){window.parent.__ODBoard.selectAndFocus(\'chon-goi-b\')}else{location.href=\'chon-goi-b.html\'}">Tiếp tục</button>' +
+          '</div>' +
+          '<div style="height:34px;display:flex;align-items:center;justify-content:center;">' +
+            '<div style="width:134px;height:5px;border-radius:100px;background:rgb(38,38,37);margin:14px auto 0;"></div>' +
+          '</div>';
+        root.appendChild(dock);
+      }
     })();
   }
 
@@ -56,6 +72,10 @@
     case 'filter-result-qldh': W.renderResultQLDH(root); break;
     case 'spec-panel': W.renderSpecPanel(root); break;
     case 'components-lib': W.renderComponentsLib(root); break;
+    case 'order-detail': W.renderOrderDetail(root, cfg.order); break;
+    case 'entry-hub': W.renderEntryHub(root, cfg.hub); break;
+    case 'goi-dang-dung': W.renderGoiDangDung(root, cfg.packages); break;
+    case 'goi-dang-dung-empty': W.renderGoiDangDungEmpty(root); break;
     default: root.textContent = 'Kind không hỗ trợ: ' + cfg.kind;
   }
 
@@ -98,6 +118,24 @@
     t.onblur = done;
     t.onkeydown = (evt) => { if (evt.key === 'Enter' && !evt.shiftKey) { evt.preventDefault(); t.blur(); } if (evt.key === 'Escape') t.blur(); };
   });
+
+  // Hỗ trợ click vào thẻ đơn hàng trên màn QLDH để xem chi tiết đơn hàng
+  if (cfg.id === 'qldh' || cfg.comp === 'QuanLyDonHang') {
+    setTimeout(() => {
+      root.addEventListener('click', (e) => {
+        if (e.target.isContentEditable) return;
+        const isCard = e.target.closest('.fm-card') || e.target.closest('[style*="border-radius: 12px"]') || e.target.closest('[style*="borderRadius: 12"]');
+        const hasText = e.target.textContent && (e.target.textContent.includes('Hùng Huế') || e.target.textContent.includes('SM1006260010') || e.target.textContent.includes('Đang xử lý') || e.target.textContent.includes('3,000đ') || e.target.textContent.includes('3,234,000đ'));
+        if (isCard || hasText) {
+          if (window.parent && window.parent.__ODBoard && window.parent.__ODBoard.selectAndFocus) {
+            window.parent.__ODBoard.selectAndFocus('chi-tiet-don-hang');
+          } else {
+            window.location.href = 'chi-tiet-don-hang.html';
+          }
+        }
+      });
+    }, 600);
+  }
 
   window.__ODScreen = {
     cfg,
